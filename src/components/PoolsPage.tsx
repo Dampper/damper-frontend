@@ -13,7 +13,6 @@ import {
 import { usd } from '../format';
 import { href, navigate, useRoute } from '../router';
 import type { Report } from '../types';
-import { Hero } from './Hero';
 import { Kpi } from './Kpi';
 import { RiskMap } from './RiskMap';
 import { TierBadge } from './TierBadge';
@@ -34,8 +33,6 @@ export function PoolsPage({ report }: { report: Report }) {
 
   return (
     <div className="stack">
-      <Hero onExplore={() => document.getElementById('pools')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
-
       <header className="section-head" id="pools">
         <p className="eyebrow">Live scan of Blend mainnet</p>
         <h2>Pool risk</h2>

@@ -4,6 +4,7 @@ import { ago, dateTime } from './format';
 import { href, useRoute } from './router';
 import { useTheme } from './theme';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { Hero } from './components/Hero';
 import { GitHubIcon, Mark, ThemeIcon } from './components/icons';
 import { MethodPage } from './components/MethodPage';
 import { OracleStatusPage } from './components/OracleStatusPage';
@@ -64,6 +65,10 @@ export function App() {
 
       <main className="main">
         <ErrorBoundary key={route.page === 'pool' ? `pool/${route.id}` : route.page}>
+        {/* The hero needs no report, so it shows while the scan is still loading. */}
+        {route.page === 'pools' && (
+          <Hero onExplore={() => document.getElementById('pools')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+        )}
         {route.page === 'method' ? (
           <MethodPage />
         ) : route.page === 'status' ? (

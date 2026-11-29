@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { App } from '../src/App';
 import { clampBand } from '../src/components/ClampGauge';
 import { Hero } from '../src/components/Hero';
 import { OracleStatusPage } from '../src/components/OracleStatusPage';
@@ -66,6 +67,16 @@ describe('Hero', () => {
     expect(screen.getByText('$10.2M')).toBeTruthy();
     expect(screen.getByText('$1.0644')).toBeTruthy();
     expect(screen.getByText('$350k')).toBeTruthy();
+  });
+});
+
+describe('home page', () => {
+  it('shows the hero while the scan report is still loading', () => {
+    window.location.hash = '';
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(() => undefined)));
+    render(<App />);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/bad price/);
+    expect(screen.getByText(/Loading the latest scan/)).toBeTruthy();
   });
 });
 
