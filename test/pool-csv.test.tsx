@@ -9,7 +9,12 @@ import { multiple, usd } from '../src/format';
 import { parseReport } from '../src/report';
 
 const report = parseReport(JSON.parse(readFileSync('public/data/latest.json', 'utf8')));
-const pool = report.pools.find((p) => p.name === 'YieldBlox on ice')!;
+const pool = report.pools.find((p) => p.name === 'YieldBlox')!;
+
+/** Blob.text() strips a leading BOM, so decode the bytes keeping it. */
+async function withBom(blob: Blob): Promise<string> {
+  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(await blob.arrayBuffer());
+}
 
 /** Minimal RFC 4180 reader, so the tests check what a spreadsheet would see. */
 function parseCsv(text: string): string[][] {
@@ -134,7 +139,7 @@ describe('poolCsv', () => {
   });
 
   it('builds a file name from the pool name and the start of its id', () => {
-    expect(poolCsvFilename(pool)).toBe(`damper-yieldblox-on-ice-${pool.id.slice(0, 8).toLowerCase()}.csv`);
+    expect(poolCsvFilename(pool)).toBe(`damper-yieldblox-${pool.id.slice(0, 8).toLowerCase()}.csv`);
     expect(poolCsvFilename({ ...pool, name: '???' })).toMatch(/^damper-pool-/);
   });
 });
@@ -169,7 +174,7 @@ describe('Download CSV button', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Download CSV' }));
 
     expect(clicked).toEqual([{ download: poolCsvFilename(pool), href: 'blob:test' }]);
-    expect(await blobs[0]!.text()).toBe('﻿' + poolCsv(pool));
+    expect(await withBom(blobs[0]!)).toBe('﻿' + poolCsv(pool));
   });
 
   it('writes the text it is given with a UTF-8 byte order mark', async () => {
@@ -180,7 +185,7 @@ describe('Download CSV button', () => {
 
     downloadText('a.csv', 'Exposure ÷ cost');
 
-    expect(await blobs[0]!.text()).toBe('﻿Exposure ÷ cost');
+    expect(await withBom(blobs[0]!)).toBe('﻿Exposure ÷ cost');
     expect(blobs[0]!.type).toBe('text/csv;charset=utf-8');
   });
 });

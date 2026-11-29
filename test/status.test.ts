@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseOracleStatus } from '../src/oracleStatus';
+import type { OracleStatus } from '../src/types';
 import { ReportError } from '../src/report';
 import { loadStatus } from '../src/statusData';
 import {
@@ -154,7 +155,7 @@ describe('worstSeverity', () => {
 });
 
 describe('statusAgeSecs / isStatusStale (#10)', () => {
-  const at = { at: 1_000_000, network: 'x', oracle: 'x', assets: [] } as const;
+  const at: OracleStatus = { at: 1_000_000, network: 'x', oracle: 'x', assets: [] };
 
   it('is the gap between now and the report time, never negative', () => {
     expect(statusAgeSecs(at, 1_000_500)).toBe(500);

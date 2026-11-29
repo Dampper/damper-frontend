@@ -168,13 +168,13 @@ describe('App', () => {
 
 describe('routing', () => {
   it('parses hashes', () => {
-    expect(parseHash('')).toEqual({ page: 'pools' });
-    expect(parseHash('#/')).toEqual({ page: 'pools' });
+    expect(parseHash('')).toEqual({ page: 'pools', filter: 'all' });
+    expect(parseHash('#/')).toEqual({ page: 'pools', filter: 'all' });
     expect(parseHash('#/method')).toEqual({ page: 'method' });
     expect(parseHash('#/status')).toEqual({ page: 'status' });
     expect(parseHash('#/pool/CABC123')).toEqual({ page: 'pool', id: 'CABC123' });
-    expect(parseHash('#/pool/not valid')).toEqual({ page: 'pools' });
-    expect(parseHash('#/elsewhere')).toEqual({ page: 'pools' });
+    expect(parseHash('#/pool/not valid')).toEqual({ page: 'pools', filter: 'all' });
+    expect(parseHash('#/elsewhere')).toEqual({ page: 'pools', filter: 'all' });
   });
 });
 

@@ -15,7 +15,7 @@ function mockLiveStatus(at: number) {
 
 describe('OracleStatusPage stale-report banner (#10)', () => {
   beforeEach(() => {
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ['Date'] }); // only the clock: findBy* polls with real timers
     vi.setSystemTime(new Date('2026-06-01T00:00:00.000Z'));
   });
   afterEach(() => {

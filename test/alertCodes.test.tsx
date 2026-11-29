@@ -58,8 +58,8 @@ describe('AlertList renders the explanation and response', () => {
   it('still renders something sensible for a code with no entry', () => {
     render(<AlertList alerts={[alert('future-code')]} />);
 
-    expect(screen.getByText('future-code')).toBeTruthy();
-    expect(screen.getByText(/not yet documented/)).toBeTruthy();
+    const chip = screen.getByText('future-code', { selector: '.chip' });
+    expect(chip.getAttribute('title')).toMatch(/not yet documented/);
   });
 
   it('keeps the empty-state message when there are no alerts', () => {

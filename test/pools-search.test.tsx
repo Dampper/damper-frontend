@@ -13,18 +13,19 @@ const found = (query: string, filter: 'all' | 'open' = 'all') =>
 
 describe('pool search', () => {
   it('matches a pool by name, ignoring case and surrounding spaces', () => {
-    expect(found('yieldblox')).toEqual(['YieldBlox on ice']);
-    expect(found('  ETHERFUSE ')).toEqual(['Etherfuse admin frozen']);
+    expect(found('yieldblox')).toEqual(['YieldBlox']);
+    expect(found('  ETHERFUSE ')).toEqual(['Etherfuse']);
   });
 
   it('matches a pool by the symbol of any of its reserves', () => {
-    expect(found('aqua')).toEqual(['YieldBlox on ice']);
-    expect(found('TESOURO')).toEqual(['Etherfuse admin frozen']);
+    expect(found('aqua')).toEqual(['YieldBlox']);
+    expect(found('TESOURO')).toEqual(['Etherfuse']);
     expect(found('xlm')).toHaveLength(report.pools.length);
   });
 
   it('matches part of a name or symbol and returns nothing for an unknown term', () => {
-    expect(found('ice').sort()).toEqual(['Fixed on ice', 'YieldBlox on ice']);
+    expect(found('fix').sort()).toEqual(['Fixed', 'Fixed v2.1']);
+    expect(found('teso')).toEqual(['Etherfuse']);
     expect(found('no such asset')).toEqual([]);
   });
 
@@ -35,7 +36,7 @@ describe('pool search', () => {
   });
 
   it('works together with the borrowing-open filter', () => {
-    expect(found('xlm', 'open')).toEqual(['Fixed v2.1 admin']);
+    expect(found('xlm', 'open')).toEqual(['Fixed v2.1']);
     expect(found('aqua', 'open')).toEqual([]);
   });
 });
@@ -71,7 +72,7 @@ describe('pools page search box', () => {
     const all = rowNames().length;
 
     search('aqua');
-    expect(rowNames()).toEqual(['YieldBlox on ice']);
+    expect(rowNames()).toEqual(['YieldBlox']);
 
     search('');
     expect(rowNames()).toHaveLength(all);
@@ -83,7 +84,7 @@ describe('pools page search box', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Borrowing open/ }));
     search('xlm');
-    expect(rowNames()).toEqual(['Fixed v2.1 admin']);
+    expect(rowNames()).toEqual(['Fixed v2.1']);
 
     search('aqua');
     expect(screen.queryByRole('table')).toBeNull();

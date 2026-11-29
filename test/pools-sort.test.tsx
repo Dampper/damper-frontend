@@ -20,8 +20,8 @@ describe('visiblePools sorting', () => {
   });
 
   it('sorts by name, status, supply, borrowed and tier in both directions', () => {
-    expect(names({ key: 'name', dir: 'asc' })).toEqual(['Etherfuse admin frozen', 'Fixed on ice', 'Fixed v2.1 admin', 'YieldBlox on ice']);
-    expect(names({ key: 'name', dir: 'desc' })).toEqual(['YieldBlox on ice', 'Fixed v2.1 admin', 'Fixed on ice', 'Etherfuse admin frozen']);
+    expect(names({ key: 'name', dir: 'asc' })).toEqual(['Etherfuse', 'Fixed', 'Fixed v2.1', 'YieldBlox']);
+    expect(names({ key: 'name', dir: 'desc' })).toEqual(['YieldBlox', 'Fixed v2.1', 'Fixed', 'Etherfuse']);
 
     const byBorrowed = visiblePools(report, 'all', { key: 'borrowed', dir: 'asc' }).map((p) => p.borrowedUsd);
     expect(byBorrowed).toEqual([...byBorrowed].sort((a, b) => a - b));
@@ -47,7 +47,7 @@ describe('visiblePools sorting', () => {
   });
 
   it('sorts only the pools the borrowing filter leaves', () => {
-    expect(names({ key: 'name', dir: 'asc' }, 'open')).toEqual(['Fixed v2.1 admin']);
+    expect(names({ key: 'name', dir: 'asc' }, 'open')).toEqual(['Fixed v2.1']);
   });
 });
 
@@ -98,7 +98,7 @@ describe('pools table sorting', () => {
     render(<App />);
     await screen.findByRole('heading', { name: 'Pool risk' });
 
-    expect(rowNames()[0]).toBe('Fixed on ice');
+    expect(rowNames()[0]).toBe('Fixed');
     expect(header('Supplied').getAttribute('aria-sort')).toBe('descending');
     expect(header('Pool').getAttribute('aria-sort')).toBeNull();
   });
@@ -109,12 +109,12 @@ describe('pools table sorting', () => {
     await screen.findByRole('heading', { name: 'Pool risk' });
 
     fireEvent.click(screen.getByRole('button', { name: 'Pool' }));
-    expect(rowNames()).toEqual(['Etherfuse admin frozen', 'Fixed on ice', 'Fixed v2.1 admin', 'YieldBlox on ice']);
+    expect(rowNames()).toEqual(['Etherfuse', 'Fixed', 'Fixed v2.1', 'YieldBlox']);
     expect(header('Pool').getAttribute('aria-sort')).toBe('ascending');
     expect(header('Supplied').getAttribute('aria-sort')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Pool' }));
-    expect(rowNames()[0]).toBe('YieldBlox on ice');
+    expect(rowNames()[0]).toBe('YieldBlox');
     expect(header('Pool').getAttribute('aria-sort')).toBe('descending');
   });
 
@@ -125,7 +125,7 @@ describe('pools table sorting', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Highest tier' }));
 
-    expect(rowNames()[0]).toBe('YieldBlox on ice');
+    expect(rowNames()[0]).toBe('YieldBlox');
   });
 
   it('uses real buttons in the headers, so the keyboard can sort', async () => {
