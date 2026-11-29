@@ -8,7 +8,7 @@
 
 **Live:** [damper-frontend.vercel.app](https://damper-frontend.vercel.app)
 
-Pool risk dashboard for [Damper](https://github.com/Dampper/damper-contracts). It shows which Blend lending pools on Stellar could be drained through a manipulated price, how cheaply, and where each reserve's price comes from. It reads mainnet data only and never asks for a wallet.
+Pool risk dashboard for [Damper](https://github.com/Dampper/damper-contracts). It shows which Blend lending pools on Stellar could be drained through a manipulated price, how cheaply, and where each reserve's price comes from. It reads mainnet data and never asks for a wallet, except on the operator page, which configures an oracle on testnet.
 
 More documentation:
 
@@ -23,6 +23,8 @@ More documentation:
 - **A pool.** Its reserves and price sources, then two charts: if a collateral asset's price were pushed up, and if a borrowed asset's price were pushed down. Each is a dot plot on a logarithmic dollar axis comparing *the capital needed to move the price 10×* with *what could be borrowed once it moved*. Every chart has a table twin.
 - **Method.** What the numbers mean and what they leave out.
 - **Oracle status.** For a Damper guarded oracle: each asset's raw price before any clamp, the quote a pool actually reads, the anchor and its age, a gauge of the band the clamp allows right now, the policy rate against what is actually in force right now, the gate's latest published evidence, and the keeper's alerts from its last pass. See [decision record 0004](docs/adr/0004-oracle-status-page.md).
+
+- **Operator.** Set up a guarded oracle: feeds per asset, quorum, staleness, clamp and gate, checked against the contract's own rules and previewed against the YieldBlox replay. Send it from Freighter on testnet, or copy the generated `stellar` CLI commands. See [decision record 0006](docs/adr/0006-wallet-only-for-operators.md).
 
 Tiers come from the scanner in [damper-backend](https://github.com/Dampper/damper-backend); the reasoning is in its [decision record 0002](https://github.com/Dampper/damper-backend/blob/main/docs/adr/0002-score-by-capital-to-clear-the-book.md).
 

@@ -38,7 +38,7 @@ CI runs typecheck, tests and a build. A pull request needs:
 
 - Keep data logic (`report.ts`, `derive.ts`, `format.ts`) free of React so it stays testable.
 - Validate anything read from the network. `parseReport` names the first wrong field.
-- No wallet connection and no transactions: the dashboard is read-only on purpose.
+- No wallet connection and no transactions outside `src/operator/`: the public pages are read-only on purpose. The operator page is the one exception, testnet only, and loaded lazily so the others never ship wallet or SDK code ([decision record 0006](docs/adr/0006-wallet-only-for-operators.md)).
 
 ## Commit messages
 

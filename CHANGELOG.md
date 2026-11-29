@@ -10,5 +10,6 @@ All notable changes to this repository are listed here. The format follows [Keep
 - Light and dark themes, following the system with a manual override.
 - Reads the scanner's published report and falls back to a bundled snapshot, with validation of the report format.
 - CI, and deployment to GitHub Pages, later moved to Vercel (see decision record 0003).
+- Operator page: configure a guarded oracle with checks that mirror the contract, a preview against the YieldBlox replay, generated `stellar` CLI commands, and deploy-and-configure from Freighter on testnet (see decision record 0006).
 - Redesign: a home page that opens with the YieldBlox replay (computed with the contract's own clamp and pinned to its tests), a risk map of every priced reserve on the pools page, a clamp gauge and evidence verdicts on the status page, a sticky header and a full footer (see decision record 0005).
 - Oracle status page: reads the keeper's own published report for each asset's raw price, quote, anchor, policy versus the rate in force, gate evidence and alerts (see decision record 0004).

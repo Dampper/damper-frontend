@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { price, usd } from '../format';
-import { borrowableUsd, replaySeries, type ReplayPoint } from '../replay';
+import { borrowableUsd, REPLAY_POLICY, replaySeries, type ReplayPoint, type UpPolicy } from '../replay';
 import { TableTwin } from './TableTwin';
 import { useWidth } from './useWidth';
 
@@ -17,8 +17,8 @@ function hoursLabel(t: number): string {
   return m === 0 ? `${h} h` : `${h} h ${String(m).padStart(2, '0')} min`;
 }
 
-export function ReplayChart() {
-  const series = useMemo(() => replaySeries(), []);
+export function ReplayChart({ policy = REPLAY_POLICY }: { policy?: UpPolicy } = {}) {
+  const series = useMemo(() => replaySeries({ policy }), [policy]);
   const hourly = useMemo(() => series.filter((p) => p.t % 3600 === 0), [series]);
   const boxRef = useRef<HTMLDivElement>(null);
   const width = useWidth(boxRef);

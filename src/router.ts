@@ -5,7 +5,8 @@ export type Route =
   | { page: 'pools'; filter: Filter }
   | { page: 'pool'; id: string }
   | { page: 'method' }
-  | { page: 'status' };
+  | { page: 'status' }
+  | { page: 'operator' };
 
 function parseFilter(query: string | undefined): Filter {
   return new URLSearchParams(query ?? '').get('filter') === 'open' ? 'open' : 'all';
@@ -19,6 +20,7 @@ export function parseHash(hash: string): Route {
   const [path, query] = hash.replace(/^#\/?/, '').split('?');
   if (path === 'method') return { page: 'method' };
   if (path === 'status') return { page: 'status' };
+  if (path === 'operator') return { page: 'operator' };
   const m = /^pool\/([A-Z0-9]+)$/.exec(path ?? '');
   if (m) return { page: 'pool', id: m[1]! };
   return { page: 'pools', filter: parseFilter(query) };
@@ -30,6 +32,7 @@ export const href = {
   /** `term` scrolls the Method page's glossary to that entry on arrival (#20). */
   method: (term?: string) => (term ? `#/method?term=${term}` : '#/method'),
   status: () => '#/status',
+  operator: () => '#/operator',
 };
 
 /** The `?key=value` query carried by the current hash, independent of which page it routes to. */

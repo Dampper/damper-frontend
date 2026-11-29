@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { loadReport, type Loaded } from './data';
 import { ago, dateTime } from './format';
 import { href, useRoute } from './router';
@@ -10,6 +10,9 @@ import { MethodPage } from './components/MethodPage';
 import { OracleStatusPage } from './components/OracleStatusPage';
 import { PoolPage } from './components/PoolPage';
 import { PoolsPage } from './components/PoolsPage';
+
+/** The operator flow pulls in the Stellar SDK and a wallet library; nobody else should pay for them. */
+const OperatorPage = lazy(() => import('./operator/OperatorPage'));
 
 type State = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: Loaded };
 
@@ -31,7 +34,7 @@ export function App() {
     return () => ctl.abort();
   }, []);
 
-  const current = route.page === 'method' || route.page === 'status' ? route.page : 'pools';
+  const current = route.page === 'method' || route.page === 'status' || route.page === 'operator' ? route.page : 'pools';
 
   return (
     <div className="shell">
@@ -51,6 +54,9 @@ export function App() {
             <a href={href.method()} aria-current={current === 'method' ? 'page' : undefined}>
               Method
             </a>
+            <a href={href.operator()} aria-current={current === 'operator' ? 'page' : undefined}>
+              Operator
+            </a>
           </nav>
           <div className="header-actions">
             <a className="icon-btn lg" href="https://github.com/Dampper" aria-label="Damper on GitHub" title="Damper on GitHub">
@@ -69,7 +75,17 @@ export function App() {
         {route.page === 'pools' && (
           <Hero onExplore={() => document.getElementById('pools')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
         )}
-        {route.page === 'method' ? (
+        {route.page === 'operator' ? (
+          <Suspense
+            fallback={
+              <p className="state" role="status">
+                Loading the operator tools…
+              </p>
+            }
+          >
+            <OperatorPage />
+          </Suspense>
+        ) : route.page === 'method' ? (
           <MethodPage />
         ) : route.page === 'status' ? (
           <OracleStatusPage />
@@ -132,6 +148,9 @@ export function App() {
               </li>
               <li>
                 <a href={href.method()}>Method and glossary</a>
+              </li>
+              <li>
+                <a href={href.operator()}>Set up an oracle</a>
               </li>
             </ul>
           </div>
