@@ -13,7 +13,9 @@ import {
 import { usd } from '../format';
 import { href, navigate, useRoute } from '../router';
 import type { Report } from '../types';
+import { Hero } from './Hero';
 import { Kpi } from './Kpi';
+import { RiskMap } from './RiskMap';
 import { TierBadge } from './TierBadge';
 import { sourceLabels } from './source';
 
@@ -32,13 +34,16 @@ export function PoolsPage({ report }: { report: Report }) {
 
   return (
     <div className="stack">
-      <div className="page-title">
-        <h1>Pool risk</h1>
+      <Hero onExplore={() => document.getElementById('pools')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+
+      <header className="section-head" id="pools">
+        <p className="eyebrow">Live scan of Blend mainnet</p>
+        <h2>Pool risk</h2>
         <p>
           How cheaply each Blend lending pool on Stellar could be drained through a manipulated price, measured from live
           pool state and the Stellar DEX order book.
         </p>
-      </div>
+      </header>
 
       <div className="kpis">
         <Kpi label="Pools scanned" value={sum.pools} sub={`${sum.borrowingOpen} open for borrowing`} />
@@ -59,7 +64,7 @@ export function PoolsPage({ report }: { report: Report }) {
 
       <div className="card">
         <div className="filters">
-          <h2 style={{ marginRight: 'auto' }}>Pools</h2>
+          <h3 className="card-title" style={{ marginRight: 'auto' }}>Pools</h3>
           <input
             type="search"
             className="search"
@@ -138,16 +143,26 @@ export function PoolsPage({ report }: { report: Report }) {
         </p>
       </div>
 
+      <div className="card">
+        <h3 className="card-title">Where every reserve sits</h3>
+        <p className="lede">
+          Each mark is one way to attack one reserve: across, the capital needed to move its price 10×; up, what moving it
+          would let an attacker borrow. Marks above the solid line would pay for themselves. Reserves priced off the Stellar
+          DEX are not on the map, since a trade there cannot move them.
+        </p>
+        <RiskMap report={report} />
+      </div>
+
       {notable.length > 0 && (
         <div className="card">
-          <h2>What stands out</h2>
+          <h3 className="card-title">What stands out</h3>
           <p className="lede">Patterns in how these pools get their prices that the pools themselves cannot see.</p>
           <div className="findings">
             {notable.map((f) => (
               <div className="finding" key={f.id}>
-                <h3>
+                <h4>
                   {f.title} <span className="muted num">({f.items.length})</span>
-                </h3>
+                </h4>
                 <p>{f.detail}</p>
                 <ul>
                   {f.items.map(({ pool, reserve }) => (

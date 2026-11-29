@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../src/App';
 import { matchesQuery, visiblePools } from '../src/derive';
@@ -83,6 +83,8 @@ describe('pools page search box', () => {
     await screen.findByRole('heading', { name: 'Pool risk' });
 
     fireEvent.click(screen.getByRole('button', { name: /Borrowing open/ }));
+    // The filter lives in the URL hash, and hashchange is dispatched asynchronously.
+    await waitFor(() => expect(screen.getByRole('button', { name: /Borrowing open/ }).getAttribute('aria-pressed')).toBe('true'));
     search('xlm');
     expect(rowNames()).toEqual(['Fixed v2.1']);
 

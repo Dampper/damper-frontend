@@ -60,3 +60,14 @@ export function ago(iso: string, now: number = Date.now()): string {
 export function dateTime(iso: string): string {
   return new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC';
 }
+
+/** A length of time: '45 s', '18 min', '5 h', '3 days'. */
+export function duration(secs: number): string {
+  const s = Math.max(0, Math.round(secs));
+  if (s < 90) return `${s} s`;
+  const mins = Math.round(s / 60);
+  if (mins < 90) return `${mins} min`;
+  const hours = Math.round(mins / 60);
+  if (hours < 36) return `${hours} h`;
+  return `${Math.round(hours / 24)} days`;
+}

@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { multiple, usd } from '../format';
 import { ratio, type PlotRow, type SideName } from '../derive';
 import { TierBadge } from './TierBadge';
+import { useWidth } from './useWidth';
 
 const ROW_H = 44;
 const AXIS_H = 30;
@@ -25,19 +26,6 @@ export function logDomain(values: number[]): { loE: number; hiE: number } | unde
 export function xOf(value: number, loE: number, hiE: number, width: number): number {
   const t = (Math.log10(value) - loE) / (hiE - loE);
   return PAD + t * Math.max(0, width - 2 * PAD);
-}
-
-function useWidth<T extends HTMLElement>(ref: React.RefObject<T | null>): number {
-  const [w, setW] = useState(0);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    setW(el.clientWidth);
-    const ro = new ResizeObserver(() => setW(el.clientWidth));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ref]);
-  return w;
 }
 
 const COPY: Record<SideName, { cost: string; exposure: string; costShort: string; exposureShort: string }> = {

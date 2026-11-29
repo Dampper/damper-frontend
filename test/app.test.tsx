@@ -79,9 +79,9 @@ describe('App', () => {
     const table = () => screen.getByRole('table');
     const rowsBefore = within(table()).getAllByRole('row').length;
     fireEvent.click(screen.getByRole('button', { name: /Borrowing open/ }));
-    const rowsAfter = within(table()).getAllByRole('row').length;
-    expect(rowsAfter).toBeLessThan(rowsBefore);
-    expect(screen.getByRole('button', { name: /Borrowing open/ }).getAttribute('aria-pressed')).toBe('true');
+    // The filter lives in the URL hash, and hashchange is dispatched asynchronously.
+    await waitFor(() => expect(screen.getByRole('button', { name: /Borrowing open/ }).getAttribute('aria-pressed')).toBe('true'));
+    expect(within(table()).getAllByRole('row').length).toBeLessThan(rowsBefore);
   });
 
   it('puts the filter in the URL and keeps it across a reload (#7)', async () => {

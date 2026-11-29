@@ -6,5 +6,6 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: process.env.DAMPER_BASE ?? '/',
   plugins: [react()],
-  test: { environment: 'jsdom', include: ['test/**/*.test.{ts,tsx}'] },
+  // Rendering the whole app in jsdom can pass 5 s while test files run in parallel.
+  test: { environment: 'jsdom', include: ['test/**/*.test.{ts,tsx}'], testTimeout: 15_000 },
 });

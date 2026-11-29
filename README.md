@@ -18,10 +18,11 @@ More documentation:
 
 ## What it shows
 
-- **Pools.** Every scanned pool: status, supplied, borrowed, where its prices come from, and its highest risk tier. Filter to the pools that allow borrowing. A "what stands out" list groups patterns the pools cannot see for themselves: prices set by one admin key, a deviation check switched off, collateral at a fixed price.
+- **The replay.** The home page opens with the YieldBlox pump held for a day: the price a pool reads from the pumped feed against Damper's quote, computed with the contract's own clamp arithmetic and pinned to the numbers its replay test asserts. See [decision record 0005](docs/adr/0005-lead-with-the-replay.md).
+- **Pools.** Every scanned pool: status, supplied, borrowed, where its prices come from, and its highest risk tier. Filter to the pools that allow borrowing. A risk map places every reserve the scanner can price on one plot of capital-to-move against what moving it would unlock. A "what stands out" list groups patterns the pools cannot see for themselves: prices set by one admin key, a deviation check switched off, collateral at a fixed price.
 - **A pool.** Its reserves and price sources, then two charts: if a collateral asset's price were pushed up, and if a borrowed asset's price were pushed down. Each is a dot plot on a logarithmic dollar axis comparing *the capital needed to move the price 10×* with *what could be borrowed once it moved*. Every chart has a table twin.
 - **Method.** What the numbers mean and what they leave out.
-- **Oracle status.** For a Damper guarded oracle: each asset's raw price before any clamp, the quote a pool actually reads, the anchor and its age, the policy rate against what is actually in force right now, the gate's latest published evidence, and the keeper's alerts from its last pass. See [decision record 0004](docs/adr/0004-oracle-status-page.md).
+- **Oracle status.** For a Damper guarded oracle: each asset's raw price before any clamp, the quote a pool actually reads, the anchor and its age, a gauge of the band the clamp allows right now, the policy rate against what is actually in force right now, the gate's latest published evidence, and the keeper's alerts from its last pass. See [decision record 0004](docs/adr/0004-oracle-status-page.md).
 
 Tiers come from the scanner in [damper-backend](https://github.com/Dampper/damper-backend); the reasoning is in its [decision record 0002](https://github.com/Dampper/damper-backend/blob/main/docs/adr/0002-score-by-capital-to-clear-the-book.md).
 

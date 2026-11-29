@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { shortId } from '../format';
+import { CopyIcon, ExternalIcon } from './icons';
 
 const EXPLORER = 'https://stellar.expert/explorer/public/contract/';
 
@@ -7,13 +8,15 @@ const EXPLORER = 'https://stellar.expert/explorer/public/contract/';
 export function CopyId({ id, explorer = EXPLORER }: { id: string; explorer?: string }) {
   const [done, setDone] = useState(false);
   return (
-    <span>
+    <span className="idpill">
       <span className="mono" title={id}>
         {shortId(id)}
       </span>
       <button
         type="button"
-        className="copy"
+        className="icon-btn"
+        aria-label={done ? 'Copied' : 'Copy'}
+        title={done ? 'Copied' : 'Copy the full address'}
         onClick={() => {
           navigator.clipboard?.writeText(id).then(
             () => {
@@ -24,10 +27,10 @@ export function CopyId({ id, explorer = EXPLORER }: { id: string; explorer?: str
           );
         }}
       >
-        {done ? 'Copied' : 'Copy'}
+        {done ? <span className="copied">Copied</span> : <CopyIcon />}
       </button>
-      <a href={`${explorer}${id}`} target="_blank" rel="noreferrer noopener">
-        Explorer
+      <a className="icon-btn" href={`${explorer}${id}`} target="_blank" rel="noreferrer noopener" aria-label="Explorer" title="Open in Stellar Expert">
+        <ExternalIcon />
       </a>
     </span>
   );

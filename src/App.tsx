@@ -4,7 +4,7 @@ import { ago, dateTime } from './format';
 import { href, useRoute } from './router';
 import { useTheme } from './theme';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { Mark } from './components/icons';
+import { GitHubIcon, Mark, ThemeIcon } from './components/icons';
 import { MethodPage } from './components/MethodPage';
 import { OracleStatusPage } from './components/OracleStatusPage';
 import { PoolPage } from './components/PoolPage';
@@ -35,27 +35,34 @@ export function App() {
   return (
     <div className="shell">
       <header className="header">
-        <a className="brand" href={href.pools()}>
-          <Mark />
-          Damper
-        </a>
-        <nav className="nav" aria-label="Main">
-          <a href={href.pools()} aria-current={current === 'pools' ? 'page' : undefined}>
-            Pools
+        <div className="header-inner">
+          <a className="brand" href={href.pools()}>
+            <Mark />
+            Damper
           </a>
-          <a href={href.method()} aria-current={current === 'method' ? 'page' : undefined}>
-            Method
-          </a>
-          <a href={href.status()} aria-current={current === 'status' ? 'page' : undefined}>
-            Oracle status
-          </a>
-        </nav>
-        <button type="button" className="ghost" onClick={cycleTheme}>
-          {THEME_LABEL[theme]}
-        </button>
+          <nav className="nav" aria-label="Main">
+            <a href={href.pools()} aria-current={current === 'pools' ? 'page' : undefined}>
+              Pools
+            </a>
+            <a href={href.status()} aria-current={current === 'status' ? 'page' : undefined}>
+              Oracle status
+            </a>
+            <a href={href.method()} aria-current={current === 'method' ? 'page' : undefined}>
+              Method
+            </a>
+          </nav>
+          <div className="header-actions">
+            <a className="icon-btn lg" href="https://github.com/Dampper" aria-label="Damper on GitHub" title="Damper on GitHub">
+              <GitHubIcon />
+            </a>
+            <button type="button" className="icon-btn lg" onClick={cycleTheme} aria-label={THEME_LABEL[theme]} title={THEME_LABEL[theme]}>
+              <ThemeIcon theme={theme} />
+            </button>
+          </div>
+        </div>
       </header>
 
-      <main>
+      <main className="main">
         <ErrorBoundary key={route.page === 'pool' ? `pool/${route.id}` : route.page}>
         {route.page === 'method' ? (
           <MethodPage />
@@ -101,19 +108,67 @@ export function App() {
       </main>
 
       <footer className="footer">
-        {state.status === 'ready' && (
-          <p>
-            Scanned {ago(state.data.report.scannedAt)} ({dateTime(state.data.report.scannedAt)}), ledger{' '}
-            <span className="num">{state.data.report.ledger.toLocaleString('en-US')}</span> ·{' '}
-            {state.data.source === 'live' ? 'live report' : 'bundled snapshot'}
-          </p>
-        )}
-        <p>
-          Damper is unaudited and these figures are estimates from public data, not advice. Source:{' '}
-          <a href="https://github.com/Dampper/damper-frontend">damper-frontend</a> ·{' '}
-          <a href="https://github.com/Dampper/damper-backend">damper-backend</a> ·{' '}
-          <a href="https://github.com/Dampper/damper-contracts">damper-contracts</a>
-        </p>
+        <div className="footer-grid">
+          <div className="footer-about">
+            <a className="brand" href={href.pools()}>
+              <Mark />
+              Damper
+            </a>
+            <p>A manipulation-resistant price oracle for Blend lending pools on Stellar, and the tools that watch it.</p>
+          </div>
+          <div>
+            <h2>Dashboard</h2>
+            <ul>
+              <li>
+                <a href={href.pools()}>Pool risk</a>
+              </li>
+              <li>
+                <a href={href.status()}>Oracle status</a>
+              </li>
+              <li>
+                <a href={href.method()}>Method and glossary</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2>Source</h2>
+            <ul>
+              <li>
+                <a href="https://github.com/Dampper/damper-contracts">damper-contracts</a>
+              </li>
+              <li>
+                <a href="https://github.com/Dampper/damper-backend">damper-backend</a>
+              </li>
+              <li>
+                <a href="https://github.com/Dampper/damper-frontend">damper-frontend</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2>Contribute</h2>
+            <ul>
+              <li>
+                <a href="https://github.com/Dampper/.github/blob/main/CONTRIBUTING.md">Contributing guide</a>
+              </li>
+              <li>
+                <a href="https://github.com/Dampper/damper-frontend/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">Good first issues</a>
+              </li>
+              <li>
+                <a href="https://github.com/Dampper/.github/blob/main/SECURITY.md">Report a vulnerability</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="footer-base">
+          {state.status === 'ready' && (
+            <p>
+              Scanned {ago(state.data.report.scannedAt)} ({dateTime(state.data.report.scannedAt)}), ledger{' '}
+              <span className="num">{state.data.report.ledger.toLocaleString('en-US')}</span> ·{' '}
+              {state.data.source === 'live' ? 'live report' : 'bundled snapshot'}
+            </p>
+          )}
+          <p>Damper is unaudited and these figures are estimates from public data, not advice. Apache-2.0.</p>
+        </div>
       </footer>
     </div>
   );
