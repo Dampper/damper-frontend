@@ -6,7 +6,8 @@ import type { Alert } from '../src/types';
 
 afterEach(cleanup);
 
-// Every code decide() (damper-backend src/keeper/decide.ts) can push into AssetStatus.alerts.
+// Every code the keeper (damper-backend src/keeper/decide.ts and control.ts) can push into
+// AssetStatus.alerts. Oracle-wide codes (admin-proposed, delay-queued, no-delay) are not per-asset.
 const KEEPER_CODES = [
   'no-policy',
   'unseeded',
@@ -17,6 +18,10 @@ const KEEPER_CODES = [
   'hold-expired',
   'evidence-stale',
   'gate-tight',
+  'sources-queued',
+  'policy-queued',
+  'gate-queued',
+  'reseed-queued',
 ];
 
 describe('alertCodes (#23)', () => {

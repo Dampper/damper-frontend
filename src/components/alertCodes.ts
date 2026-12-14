@@ -1,7 +1,8 @@
 /**
  * What each alert code the keeper can raise for an asset means and what an operator usually
- * does about it (#23). Every code `decide()` emits into `AssetStatus.alerts`
- * (damper-backend's `src/keeper/decide.ts`) is covered; an unrecognized code (the frontend
+ * does about it (#23). Every code the keeper emits into `AssetStatus.alerts` (damper-backend's
+ * `src/keeper/decide.ts` and, for changes queued behind the oracle's delay, `control.ts`) is
+ * covered; an unrecognized code (the frontend
  * running ahead of a backend that added one) falls back to a generic entry instead of
  * breaking.
  */
@@ -47,11 +48,27 @@ export const ALERT_CODES: Record<string, AlertCodeInfo> = {
     explanation: 'Fresh evidence shows the market is currently cheap enough to manipulate for this direction (below the cost gate’s minimum ratio), so it is held to the tight rate.',
     response: 'Expected in a thin or temporarily illiquid market. Clears once the market provides enough depth for fresh evidence to clear the gate again.',
   },
+  'sources-queued': {
+    explanation: 'The oracle admin has queued new upstream feeds for this asset. They replace the current ones once the delay has passed, and whoever controls a majority of the feeds sets the median.',
+    response: 'Check who runs every new feed before it applies. If nobody on your team queued it, the admin key may be compromised: cancel it with cancel_change before it is due, and move the admin role to a new key with propose_admin and accept_admin.',
+  },
+  'policy-queued': {
+    explanation: 'The oracle admin has queued a looser clamp policy for this asset: a faster rate, a longer window, or a bound on a direction that is free today. Pools keep reading the current policy until the delay has passed.',
+    response: 'Compare the queued rates with the market’s real volatility before it applies. If nobody on your team queued it, the admin key may be compromised: cancel it with cancel_change before it is due, and move the admin role to a new key with propose_admin and accept_admin.',
+  },
+  'gate-queued': {
+    explanation: 'The oracle admin has queued a looser cost gate for this asset, so it would fall back to its tight rate less often. Nothing changes until the delay has passed.',
+    response: 'Check the queued ratio and tight rates against the asset’s market depth before it applies. If nobody on your team queued it, the admin key may be compromised: cancel it with cancel_change before it is due, and move the admin role to a new key with propose_admin and accept_admin.',
+  },
+  'reseed-queued': {
+    explanation: 'The oracle admin has queued a re-seed of this asset’s anchor to a fixed, announced price. When applied, it bypasses the clamp, so the quote can jump to that price at once.',
+    response: 'Compare the announced price with the market before it applies. If nobody on your team queued it, the admin key may be compromised: cancel it with cancel_change before it is due, and move the admin role to a new key with propose_admin and accept_admin.',
+  },
 };
 
 const UNKNOWN_ALERT_CODE: AlertCodeInfo = {
   explanation: 'This alert code is not yet documented here.',
-  response: 'Check damper-backend’s src/keeper/decide.ts for what raised it.',
+  response: 'Check damper-backend’s src/keeper/decide.ts and src/keeper/control.ts for what raised it.',
 };
 
 export function alertCodeInfo(code: string): AlertCodeInfo {
