@@ -16,6 +16,16 @@ More documentation:
 - [Decision records](docs/adr/README.md): why it is built this way
 - [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md)
 
+## Verify it yourself
+
+| Claim | Check it | Takes |
+|---|---|---|
+| The home page's replay numbers match the contract's own test, not a rounded-off story | [`replay.rs`](https://github.com/Dampper/damper-contracts/blob/main/contracts/guarded-oracle/src/replay.rs) — same figures, pinned | ~1 min |
+| Pool risk tiers reflect real mainnet pools, not sample data | [Pools page](https://damper-frontend.vercel.app/pools) against [reports/latest.json](https://raw.githubusercontent.com/Dampper/damper-backend/reports/latest.json) | instant |
+| Oracle status is live, not a static screenshot | the dashboard's oracle status page against [oracle-status.json](https://raw.githubusercontent.com/Dampper/damper-backend/keeper-state/oracle-status.json) | instant |
+
+**Facts at a glance:** reads mainnet data read-only · a wallet is asked for only on the testnet-only Operator page · each data source falls back to a snapshot bundled at build time and says so in a banner if the live fetch fails.
+
 ## What it shows
 
 - **The replay.** The home page opens with the YieldBlox pump held for a day: the price a pool reads from the pumped feed against Damper's quote, computed with the contract's own clamp arithmetic and pinned to the numbers its replay test asserts. See [decision record 0005](docs/adr/0005-lead-with-the-replay.md).
